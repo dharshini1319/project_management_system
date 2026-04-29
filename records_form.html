@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+<center>
+<form method="post" enctype="multipart/form-data" style="border:2px solid rgba(123, 159, 189, 1); align-items: center; width:30%; padding: 20px;height: 300px;box-shadow: 5px 5px 15px 1px black">
+{% csrf_token %}
+{{ form.as_p }}
+<button type="submit" style="background-color:black; color:white;">SAVE</button>
+</form>
+{% endblock %}
+</center>

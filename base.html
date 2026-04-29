@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PTMS</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/project">projects</a>
+        <a href="/task">Tasks</a>
+        <a href="/records">Records</a>
+    </nav>
+    <hr>
+    {% block content %}
+
+    {% endblock %}
+</body>
+</html>

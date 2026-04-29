@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+<center><h2>LIST OF PROJECTS</h2></center>
+
+
+<a href= "{% url 'project_add' %}" style="color: white; background-color: #020001ff; padding: 10px 15px; text-decoration: none; border-radius: 5px;">Add Project Details</a>
+
+
+<table border="1" >
+    <tr>
+        <th>User</th>
+        <th>Project</th>
+        <th>Department</th>
+        <th>Client</th>
+        <th>Time log</th>
+        <th>Project update</th>
+        <th>notification alart time</th>
+        <th>Command</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for pro in taskproject %}
+    <tr>
+        <td>{{ pro.user_name}}</td> <!--user id-->
+        <td>{{ pro.project}}</td> <!--project name-->
+        <td>{{ pro.get_department_display}}</td>
+        <td>{{ pro.client}}</td> <!--client details-->
+        <td>{{ pro.time_log}}</td> <!--time duration-->
+        <td>{{ pro.project_update}}</td> <!--project updation-->
+        <td>{{ pro.notification_alart_time}}</td> <!--notification of project finishing time-->
+        <td>{{ pro.command}}</td> <<!--type of project mini,sub,testing-->
+        <td>
+            <button style="background-color:black; ">
+                <a href="{% url 'project_update' pro.pk %}" style="color: white;  text-decoration: none; ">Edit</a>
+            </button>
+            <button style="background-color:black; ">
+                <a href="{% url 'project_delete' pro.pk %}" style=" color: white;  text-decoration: none; ">Delete</a>
+            </button>
+        </td>
+
+    </tr>
+    {% endfor %}
+</table>
+
+<center><footer class="footer" style="padding-top: 200px;">
+  <div class="container">
+    <h2 style="color:black;">PROJECT TASK</h2>
+    <p style="color:black;">A smart way to manage projects, assign tasks, and track productivity.</p>
+  </div>
+  
+    
+  <h2 style="color:black;">QUICK LINKS</h2>
+
+  <div class= "links">
+    <a href="https://www.facebook.com/" style="color: black; text-decoration:none;">facebook</a>
+    <a href="https://www.instagram.com/" style="color:black; text-decoration:none;">instagram</a>
+    <a href="https://x.com/" style="color:black; text-decoration:none;">x.com</a>
+  </div>
+  <hr>
+  <div class="support" style="background-color: #000000; padding: 20px; border-radius: 5px;">
+    <h2 style="color:white;">Support</h2>
+    <p style="color:white;">Email: support@projecttrack.com</p>
+    <p style="color:white;">Phone: +91 98765 43210</p>
+  </div>
+
+   
+</footer></center>
+
+{% endblock %}
